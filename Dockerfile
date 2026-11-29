@@ -9,18 +9,10 @@ RUN apt-get update && apt-get install -y \
     fluxbox \
     novnc \
     websockify \
-    chromium-browser \
+    firefox \
     supervisor \
-    curl \
     && rm -rf /var/lib/apt/lists/*
 
-# ক্রোম পলিসি ফোল্ডার তৈরি (VPN এক্সটেনশন অটো-ইনস্টল পলিসির জন্য)
-RUN mkdir -p /etc/chromium/policies/managed
-
-# VeePN ও Browsec VPN এক্সটেনশন অটো-ইনস্টল পলিসি যোগ করা
-RUN echo '{"ExtensionInstallForcelist": ["majdfhpaihoncoakbjgbdhglocklcgno;https://google.com", "omghfjlpggmjjaagoclmmobgdodcjboh;https://google.com"]}' > /etc/chromium/policies/managed/vpn_policy.json
-
-# সরাসরি vnc.html অটো-কানেক্ট সেটআপ
 RUN ln -sf /usr/share/novnc/vnc.html /usr/share/novnc/index.html
 
 COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
