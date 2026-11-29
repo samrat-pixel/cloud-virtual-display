@@ -4,13 +4,16 @@ ENV DEBIAN_FRONTEND=noninteractive
 ENV DISPLAY=:1
 
 RUN apt-get update && apt-get install -y \
+    software-properties-common \
     xvfb \
     x11vnc \
     fluxbox \
     novnc \
     websockify \
-    firefox \
     supervisor \
+    && add-apt-repository -y ppa:mozillateam/ppa \
+    && echo 'Package: *\nPin: release o=LP-PPA-mozillateam\nPin-Priority: 1001' > /etc/apt/preferences.d/mozilla-firefox \
+    && apt-get update && apt-get install -y firefox \
     && rm -rf /var/lib/apt/lists/*
 
 RUN ln -sf /usr/share/novnc/vnc.html /usr/share/novnc/index.html
